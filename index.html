@@ -651,13 +651,13 @@ function toggleSound(button) {
 
 /* ---------- card: ask ----------
    A scene is a list of steps, each a name and what it draws. The player runs one step at a time. */
-const INVITE = ['أنت مسؤول التدريب في شركة.', 'اكتب إيميل يدعو الزملاء لورشة Excel.', 'للمبتدئين، يوم الثلاثاء، لمدة ساعتين.', '5 أسطر ودودة، آخرها طلب تأكيد الحضور.'];
+const INVITE = ['أنت مسؤول التدريب في شركة.', 'اكتب إيميل يدعو الزملاء لكورس Excel.', 'للمبتدئين، يوم الثلاثاء، لمدة ساعتين.', '5 أسطر ودودة، آخرها طلب تأكيد الحضور.'];
 const INVITE_REQUEST = INVITE.map((text, index) => `[${text}|part${index}]`).join(' ');
 const QUESTIONS = ['من يكتب؟', 'ماذا تريد؟', 'ما الخلفية؟', 'كيف تريد النتيجة؟'];
 
 const WEAK = [
   ['الطلب', async () => { clearScreen('chat'); await sendRequest(INVITE[1]); }],
-  ['الرد', () => getReply('الزملاء الأعزاء،\nيسعدنا دعوتكم إلى ورشة Excel لمستوى <mark>[مبتدئ أو متقدم]</mark>، يوم <mark>[التاريخ]</mark>، لمدة <mark>[المدة]</mark>.\nنرجو تأكيد الحضور.')],
+  ['الرد', () => getReply('الزملاء الأعزاء،\nيسعدنا دعوتكم إلى كورس Excel لمستوى <mark>[مبتدئ أو متقدم]</mark>، يوم <mark>[التاريخ]</mark>، لمدة <mark>[المدة]</mark>.\nنرجو تأكيد الحضور.')],
   ['المشكلة', async () => { $$('mark', screen).forEach(showElement); await wait(700); explain('لم تذكر المستوى ولا الموعد ولا المدة، فترك لك فراغات.'); }],
 ];
 
@@ -674,14 +674,14 @@ const FOUR = [
 
 const STRONG = [
   ['الطلب كاملًا', async () => { popElement(clearScreen('chat'), 'say me', INVITE.join(' ')); await wait(600); }],
-  ['الرد', () => getReply('أهلًا بالجميع،\nيسعدنا دعوتكم لورشة Excel <mark>للمبتدئين</mark>، <mark>يوم الثلاثاء ولمدة ساعتين</mark>.\nلا تحتاجون إلى أي خبرة سابقة، سنبدأ من الأساسيات.\nفرصة لطيفة لتوفير وقتكم كل يوم.\n<mark>نرجو تأكيد الحضور بالرد على هذا الإيميل.</mark>')],
+  ['الرد', () => getReply('أهلًا بالجميع،\nيسعدنا دعوتكم لكورس Excel <mark>للمبتدئين</mark>، <mark>يوم الثلاثاء ولمدة ساعتين</mark>.\nلا تحتاجون إلى أي خبرة سابقة، سنبدأ من الأساسيات.\nفرصة لطيفة لتوفير وقتكم كل يوم.\n<mark>نرجو تأكيد الحضور بالرد على هذا الإيميل.</mark>')],
   ['أثر السياق', async () => { clearLights(); lightWord('part2'); $$('mark', screen).slice(0, 2).forEach(showElement); await wait(500); }],
   ['أثر الشكل', async () => { clearLights(); lightWord('part3'); showElement($$('mark', screen)[2]); await wait(500); }],
 ];
 
 const FIX = [
   ['التعديل', () => sendRequest('خليها رسالة WhatsApp قصيرة.')],
-  ['نسخة أقصر', () => getReply('أهلًا يا جماعة، ورشة Excel للمبتدئين يوم الثلاثاء لمدة ساعتين. هتحضر؟ أكّد بالرد هنا.')],
+  ['نسخة أقصر', () => getReply('أهلًا يا جماعة، كورس Excel للمبتدئين يوم الثلاثاء لمدة ساعتين. هتحضر؟ أكّد بالرد هنا.')],
 ];
 
 /* ---------- card: files ---------- */
